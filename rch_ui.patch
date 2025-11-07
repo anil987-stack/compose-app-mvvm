@@ -1,0 +1,1471 @@
+Subject: [PATCH] rch ui
+---
+Index: app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/AnmNavRoutes.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/AnmNavRoutes.kt b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/AnmNavRoutes.kt
+--- a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/AnmNavRoutes.kt	(revision 66d09d708aa471e03528fe3c53711b1690336124)
++++ b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/AnmNavRoutes.kt	(date 1750157916832)
+@@ -21,68 +21,78 @@
+  * copyright © 2025 Android Developer. All rights reserved.
+  */
+ enum class AnmNavRoutes(
+-        @StringRes val title: Int,
+-        val icon: ImageVector,
+-        val route: String
++    @StringRes val title: Int,
++    val icon: ImageVector,
++    val route: String
+ ) {
+     HOME(
+-            R.string.home,
+-            Icons.Outlined.Home,
+-            "home"
++        R.string.home,
++        Icons.Outlined.Home,
++        "home"
+     ),
+     NCD_CD(
+-            R.string.ncd_cd,
+-            Icons.Outlined.Groups,
+-            "Ncd-Cd"
++        R.string.ncd_cd,
++        Icons.Outlined.Groups,
++        "Ncd-Cd"
+     ),
+     ABHA_GENERATION(
+-            R.string.abha_generation,
+-            Icons.Outlined.Diversity3,
+-            "Abha Generation"
++        R.string.abha_generation,
++        Icons.Outlined.Diversity3,
++        "Abha Generation"
+     ),
+     NOTICES(
+-            R.string.notices,
+-            Icons.Outlined.Receipt,
+-            "Notices"
++        R.string.notices,
++        Icons.Outlined.Receipt,
++        "Notices"
+     ),
+     NLEP_AP(
+-            R.string.nlep_ap,
+-            Icons.Outlined.Spa,
+-            "NLEP AP"
++        R.string.nlep_ap,
++        Icons.Outlined.Spa,
++        "NLEP AP"
+     ),
+     RCH(
+-            R.string.rch,
+-            Icons.Outlined.PregnantWoman,
+-            "RCH"
++        R.string.rch,
++        Icons.Outlined.PregnantWoman,
++        "RCH"
+     ),
+     SANITATION(
+-            R.string.sanitation,
+-            Icons.Outlined.Sanitizer,
+-            "Sanitation"
++        R.string.sanitation,
++        Icons.Outlined.Sanitizer,
++        "Sanitation"
+     ),
+     HBA_1C_SAMPLE_COLLECTION(
+-            R.string.hba_1c_sample_collection,
+-            Icons.Outlined.Vaccines,
+-            "HBA 1C Sample Collection"
++        R.string.hba_1c_sample_collection,
++        Icons.Outlined.Vaccines,
++        "HBA 1C Sample Collection"
+     ),
+     DR_NTR_VAIDYA_SEVA(
+-            R.string.dr_ntr_vaidya_seva,
+-            Icons.Outlined.HealthAndSafety,
+-            "Dr NTR Vaidya Seva"
++        R.string.dr_ntr_vaidya_seva,
++        Icons.Outlined.HealthAndSafety,
++        "Dr NTR Vaidya Seva"
+     ),
+     CHILD_HEALTH_SCREENING(
+-            R.string.child_health_screening,
+-            Icons.Outlined.HealthAndSafety,
+-            "Child Health Screening(FY 2024-25)"
++        R.string.child_health_screening,
++        Icons.Outlined.HealthAndSafety,
++        "Child Health Screening(FY 2024-25)"
+     ),
+     VHC_PROFILE(
+-            R.string.vhc_profile,
+-            Icons.Outlined.SupervisedUserCircle,
+-            "VHC Profile"
++        R.string.vhc_profile,
++        Icons.Outlined.SupervisedUserCircle,
++        "VHC Profile"
+     ),
+     PROFILE(
+-            R.string.profile,
+-            Icons.Outlined.Person,
+-            "profile"
++        R.string.profile,
++        Icons.Outlined.Person,
++        "profile"
++    ),
++    HB_SCREENING(
++        R.string.hb_screening,
++        Icons.Outlined.Person,
++        "HB Screening"
++    ),
++    PREGNANT_WOMAN(
++        R.string.preg_woman,
++        Icons.Outlined.Person,
++        "Pregnant Woman"
+     )
+ }
+\ No newline at end of file
+Index: app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/nav/RootNav.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/nav/RootNav.kt b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/nav/RootNav.kt
+--- a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/nav/RootNav.kt	(revision 66d09d708aa471e03528fe3c53711b1690336124)
++++ b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/navRoutes/nav/RootNav.kt	(date 1750158924649)
+@@ -23,6 +23,9 @@
+ import androidx.navigation.compose.rememberNavController
+ import com.entrolabs.aphealthjetpackcompose.anm.main.Home
+ import com.entrolabs.aphealthjetpackcompose.anm.ncdCd.NcdCd
++import com.entrolabs.aphealthjetpackcompose.anm.rch.HBScreening
++import com.entrolabs.aphealthjetpackcompose.anm.rch.PregnantWomanScreen
++import com.entrolabs.aphealthjetpackcompose.anm.rch.RchMain
+ import com.entrolabs.aphealthjetpackcompose.login.ui.LocalNavAnimatedVisibilityScope
+ import com.entrolabs.aphealthjetpackcompose.login.ui.nonSpatialExpressiveSpring
+ import com.entrolabs.aphealthjetpackcompose.navRoutes.AnmNavRoutes
+@@ -36,7 +39,7 @@
+  */
+ @Composable
+ fun rememberApHealthNavController(
+-        navController: NavHostController = rememberNavController()
++    navController: NavHostController = rememberNavController()
+ ): ApHealthNavController = remember(navController) {
+     ApHealthNavController(navController)
+ }
+@@ -46,7 +49,7 @@
+  */
+ @Stable
+ class ApHealthNavController(
+-        val navController: NavHostController,
++    val navController: NavHostController,
+ ) {
+ 
+     // ----------------------------------------------------------
+@@ -61,7 +64,8 @@
+         if (route != navController.currentDestination?.route) {
+             navController.navigate(route) {
+                 launchSingleTop = true
+-                restoreState = true // Pop up backstack to the first destination and save state. This makes going back
++                restoreState =
++                    true // Pop up backstack to the first destination and save state. This makes going back
+                 // to the start destination when pressing back in any other bottom tab.
+                 popUpTo(findStartDestination(navController.graph).id) {
+                     saveState = true
+@@ -71,9 +75,9 @@
+     }
+ 
+     fun navigateToSnackDetail(
+-            snackId: Long,
+-            origin: String,
+-            from: NavBackStackEntry
++        snackId: Long,
++        origin: String,
++        from: NavBackStackEntry
+     ) { // In order to discard duplicated navigation events, we check the Lifecycle
+         if (from.lifecycleIsResumed()) {
+             navController.navigate("${"MainDestinations.SNACK_DETAIL_ROUTE"}/$snackId?origin=$origin")
+@@ -86,7 +90,8 @@
+  *
+  * This is used to de-duplicate navigation events.
+  */
+-private fun NavBackStackEntry.lifecycleIsResumed() = this.lifecycle.currentState == Lifecycle.State.RESUMED
++private fun NavBackStackEntry.lifecycleIsResumed() =
++    this.lifecycle.currentState == Lifecycle.State.RESUMED
+ 
+ private val NavGraph.startDestination: NavDestination?
+     get() = findNode(startDestinationId)
+@@ -102,30 +107,30 @@
+ 
+ 
+ fun NavGraphBuilder.composableWithCompositionLocal(
+-        route: String,
+-        arguments: List<NamedNavArgument> = emptyList(),
+-        deepLinks: List<NavDeepLink> = emptyList(),
+-        enterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = {
+-            fadeIn(nonSpatialExpressiveSpring())
+-        },
+-        exitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = {
+-            fadeOut(nonSpatialExpressiveSpring())
+-        },
+-        popEnterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = enterTransition,
+-        popExitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = exitTransition,
+-        content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit
++    route: String,
++    arguments: List<NamedNavArgument> = emptyList(),
++    deepLinks: List<NavDeepLink> = emptyList(),
++    enterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = {
++        fadeIn(nonSpatialExpressiveSpring())
++    },
++    exitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = {
++        fadeOut(nonSpatialExpressiveSpring())
++    },
++    popEnterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = enterTransition,
++    popExitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = exitTransition,
++    content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit
+ ) {
+     composable(
+-            route,
+-            arguments,
+-            deepLinks,
+-            enterTransition,
+-            exitTransition,
+-            popEnterTransition,
+-            popExitTransition
++        route,
++        arguments,
++        deepLinks,
++        enterTransition,
++        exitTransition,
++        popEnterTransition,
++        popExitTransition
+     ) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+             content(it)
+         }
+@@ -134,15 +139,15 @@
+ 
+ 
+ fun NavGraphBuilder.addHomeGraph(
+-        navController: NavHostController,
+-        modifier: Modifier = Modifier,
+-        onDrawerClicked: () -> Unit
++    navController: NavHostController,
++    modifier: Modifier = Modifier,
++    onDrawerClicked: () -> Unit
+ ) {
+     composable(AnmNavRoutes.HOME.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+-            Home(modifier, onItemClick = {item->
++            Home(modifier, onItemClick = { item ->
+                 navController.navigate(item.navRoot.route)
+             }) {
+                 onDrawerClicked.invoke()
+@@ -151,82 +156,108 @@
+     }
+     composable(AnmNavRoutes.NCD_CD.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+-            NcdCd{
++            NcdCd {
+                 navController.popBackStack()
+             }
+         }
+     }
+     composable(AnmNavRoutes.ABHA_GENERATION.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.NOTICES.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.NLEP_AP.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.RCH.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+-
++            RchMain(modifier, onItemClick = { item ->
++                navController.navigate(item.navRoot.route)
++            }) {
++                navController.popBackStack()
++            }
+         }
+     }
+     composable(AnmNavRoutes.SANITATION.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.HBA_1C_SAMPLE_COLLECTION.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.DR_NTR_VAIDYA_SEVA.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.CHILD_HEALTH_SCREENING.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+     composable(AnmNavRoutes.VHC_PROFILE.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+ 
+         }
+     }
+ 
+     composable(AnmNavRoutes.PROFILE.route) {
++        CompositionLocalProvider(
++            LocalNavAnimatedVisibilityScope provides this@composable
++        ) {
++
++        }
++    }
++
++    composable(AnmNavRoutes.HB_SCREENING.route) {
++        CompositionLocalProvider(
++            LocalNavAnimatedVisibilityScope provides this@composable
++        ) {
++            HBScreening(onClick = {
++                navController.navigate(AnmNavRoutes.PREGNANT_WOMAN.route)
++            }) {
++                navController.popBackStack()
++            }
++        }
++    }
++
++    composable(AnmNavRoutes.PREGNANT_WOMAN.route) {
+         CompositionLocalProvider(
+-                LocalNavAnimatedVisibilityScope provides this@composable
++            LocalNavAnimatedVisibilityScope provides this@composable
+         ) {
+-
++            PregnantWomanScreen() {
++                navController.popBackStack()
++            }
+         }
+     }
+ }
+Index: app/src/main/res/values/common_Strings.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/values/common_Strings.xml b/app/src/main/res/values/common_Strings.xml
+--- a/app/src/main/res/values/common_Strings.xml	(revision 66d09d708aa471e03528fe3c53711b1690336124)
++++ b/app/src/main/res/values/common_Strings.xml	(date 1750157916774)
+@@ -69,4 +69,6 @@
+ 
+     <string name="back_click_icon">Back Click Icon</string>
+     <string name="family_icon">Family Icon</string>
++    <string name="hb_screening">HB Screening</string>
++    <string name="preg_woman">Pregnant Woman</string>
+ </resources>
+\ No newline at end of file
+Index: app/src/main/java/com/entrolabs/aphealthjetpackcompose/uiComponents/Item.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/uiComponents/Item.kt b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/uiComponents/Item.kt
+--- a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/uiComponents/Item.kt	(revision 66d09d708aa471e03528fe3c53711b1690336124)
++++ b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/uiComponents/Item.kt	(date 1750158736967)
+@@ -32,6 +32,7 @@
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalInspectionMode
+ import androidx.compose.ui.res.painterResource
++import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.Density
+ import androidx.compose.ui.unit.Dp
+@@ -44,40 +45,41 @@
+ import com.entrolabs.aphealthjetpackcompose.login.ui.LocalSharedTransitionScope
+ import com.entrolabs.aphealthjetpackcompose.ui.theme.APHealthJetpackComposeTheme
+ import com.entrolabs.aphealthjetpackcompose.ui.theme.Lavender10
+-import com.entrolabs.aphealthjetpackcompose.ui.theme.Lavender7
+ import com.entrolabs.aphealthjetpackcompose.ui.theme.Neutral0
+ 
+ @OptIn(ExperimentalSharedTransitionApi::class)
+ @Composable
+ fun Item( //    collectionId: Long,
+-        modifier: Modifier = Modifier,
+-        onClick: (Long, String) -> Unit
++    modifier: Modifier = Modifier,
++    onClick: (Long, String) -> Unit
+ ) {
+     ApHealthSurface(
+-            shape = MaterialTheme.shapes.medium,
+-            modifier = modifier.padding(
+-                    start = 4.dp,
+-                    end = 4.dp,
+-                    bottom = 8.dp
+-            )
++        shape = MaterialTheme.shapes.medium,
++        modifier = modifier.padding(
++            start = 4.dp,
++            end = 4.dp,
++            bottom = 8.dp
++        )
+ 
+     ) {
+-        val sharedTransitionScope = LocalSharedTransitionScope.current ?: throw IllegalStateException("No sharedTransitionScope found")
+-        val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No animatedVisibilityScope found")
++        val sharedTransitionScope = LocalSharedTransitionScope.current
++            ?: throw IllegalStateException("No sharedTransitionScope found")
++        val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current
++            ?: throw IllegalStateException("No animatedVisibilityScope found")
+ 
+         with(sharedTransitionScope) {
+             Column(
+-                    horizontalAlignment = Alignment.CenterHorizontally,
+-                    modifier = Modifier
+-                        .clickable(onClick = {
+-                        })
+-                        .padding(8.dp)
++                horizontalAlignment = Alignment.CenterHorizontally,
++                modifier = Modifier
++                    .clickable(onClick = {
++                    })
++                    .padding(8.dp)
+             ) {
+                 ApHealthImage(
+-                        imageRes = R.drawable.ap_health_icon_new,
+-                        elevation = 1.dp,
+-                        contentDescription = null,
+-                        modifier = Modifier.size(120.dp)/*.sharedBounds(
++                    imageRes = R.drawable.ap_health_icon_new,
++                    elevation = 1.dp,
++                    contentDescription = null,
++                    modifier = Modifier.size(120.dp)/*.sharedBounds(
+                             rememberSharedContentState(
+                                 key = sharedElementKey(
+                                     id = ,
+@@ -90,12 +92,12 @@
+                         )*/
+                 )
+                 Text(
+-                        text = "Name",
+-                        style = MaterialTheme.typography.titleMedium,
+-                        color = APHealthJetpackComposeTheme.colors.textSecondary,
+-                        modifier = Modifier
+-                            .padding(top = 8.dp)
+-                            .wrapContentWidth()/*.sharedBounds(
++                    text = "Name",
++                    style = MaterialTheme.typography.titleMedium,
++                    color = APHealthJetpackComposeTheme.colors.textSecondary,
++                    modifier = Modifier
++                        .padding(top = 8.dp)
++                        .wrapContentWidth()/*.sharedBounds(
+                             rememberSharedContentState(
+                                 key = sharedElementKey(
+                                     id = ,
+@@ -118,28 +120,28 @@
+ 
+ @Composable
+ fun ApHealthImage(
+-        @DrawableRes imageRes: Int,
+-        contentDescription: String?,
+-        modifier: Modifier = Modifier,
+-        elevation: Dp = 0.dp,
+-        colorFilter: ColorFilter? = null
++    @DrawableRes imageRes: Int,
++    contentDescription: String?,
++    modifier: Modifier = Modifier,
++    elevation: Dp = 0.dp,
++    colorFilter: ColorFilter? = null
+ ) {
+     ApHealthSurface(
+-            elevation = elevation,
+-            shape = CircleShape,
+-            modifier = modifier
++        elevation = elevation,
++        shape = CircleShape,
++        modifier = modifier
+     ) {
+ 
+         AsyncImage(
+-                model = ImageRequest.Builder(LocalContext.current)
+-                    .data(imageRes)
+-                    .crossfade(true)
+-                    .build(),
+-                placeholder = debugPlaceholder(debugPreview = R.drawable.ap_health_icon_new),
+-                contentDescription = contentDescription,
+-                modifier = Modifier.fillMaxSize(),
+-                contentScale = ContentScale.Inside,
+-                colorFilter = colorFilter
++            model = ImageRequest.Builder(LocalContext.current)
++                .data(imageRes)
++                .crossfade(true)
++                .build(),
++            placeholder = debugPlaceholder(debugPreview = R.drawable.ap_health_icon_new),
++            contentDescription = contentDescription,
++            modifier = Modifier.padding(10.dp),
++            contentScale = ContentScale.Inside,
++            colorFilter = colorFilter,
+         )
+     }
+ }
+@@ -166,15 +168,17 @@
+ @OptIn(ExperimentalSharedTransitionApi::class)
+ @Composable
+ fun HighlightItem(
+-        collectionId: Long,
+-        onClick: (Long, String) -> Unit,
+-        index: Int,
+-        gradient: List<Color>,
+-        scrollProvider: () -> Float,
+-        modifier: Modifier = Modifier
++    collectionId: Long,
++    onClick: (Long, String) -> Unit,
++    index: Int,
++    gradient: List<Color>,
++    scrollProvider: () -> Float,
++    modifier: Modifier = Modifier
+ ) {
+-    val sharedTransitionScope = LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
+-    val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
++    val sharedTransitionScope =
++        LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
++    val animatedVisibilityScope =
++        LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
+     with(sharedTransitionScope) {
+         val roundedCornerAnimation by animatedVisibilityScope.transition.animateDp(label = "rounded corner") { enterExit: EnterExitState ->
+             when (enterExit) {
+@@ -184,10 +188,10 @@
+             }
+         }
+         ApHealthCard(
+-                elevation = 0.dp,
+-                shape = RoundedCornerShape(roundedCornerAnimation),
+-                modifier = modifier
+-                    .padding(bottom = 16.dp)/*.sharedBounds(
++            elevation = 0.dp,
++            shape = RoundedCornerShape(roundedCornerAnimation),
++            modifier = modifier
++                .padding(bottom = 16.dp)/*.sharedBounds(
+                             sharedContentState = rememberSharedContentState(
+                                     key = SharedElementKey(
+                                             id = ,
+@@ -205,35 +209,35 @@
+                             enter = fadeIn(),
+                             exit = fadeOut()
+                     )*/
+-                    .size(
+-                            width = HighlightCardWidth,
+-                            height = 250.dp
+-                    )
+-                    .border(
+-                            1.dp,
+-                            APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
+-                            RoundedCornerShape(roundedCornerAnimation)
+-                    )
++                .size(
++                    width = HighlightCardWidth,
++                    height = 250.dp
++                )
++                .border(
++                    1.dp,
++                    APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
++                    RoundedCornerShape(roundedCornerAnimation)
++                )
+ 
+         ) {
+             Column(
+-                    modifier = Modifier
+-                        .clickable(onClick = {
+-                            onClick(
+-                                    1,
+-                                    collectionId.toString()
+-                            )
+-                        })
+-                        .fillMaxSize()
++                modifier = Modifier
++                    .clickable(onClick = {
++                        onClick(
++                            1,
++                            collectionId.toString()
++                        )
++                    })
++                    .fillMaxSize()
+ 
+             ) {
+                 Box(
+-                        modifier = Modifier
+-                            .height(160.dp)
+-                            .fillMaxWidth()
++                    modifier = Modifier
++                        .height(160.dp)
++                        .fillMaxWidth()
+                 ) {
+                     Box(
+-                            modifier = Modifier/*.sharedBounds(
++                        modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -247,24 +251,24 @@
+                                         exit = fadeOut(nonSpatialExpressiveSpring()),
+                                         resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                                 )*/.height(100.dp)
+-                                .fillMaxWidth()
+-                                .offsetGradientBackground(
+-                                        colors = gradient,
+-                                        width = { // The Cards show a gradient which spans 6 cards and
+-                                            // scrolls with parallax.
+-                                            6 * cardWidthWithPaddingPx
+-                                        },
+-                                        offset = {
+-                                            val left = index * cardWidthWithPaddingPx
+-                                            val gradientOffset = left - (scrollProvider() / 3f)
+-                                            gradientOffset
+-                                        })
++                            .fillMaxWidth()
++                            .offsetGradientBackground(
++                                colors = gradient,
++                                width = { // The Cards show a gradient which spans 6 cards and
++                                    // scrolls with parallax.
++                                    6 * cardWidthWithPaddingPx
++                                },
++                                offset = {
++                                    val left = index * cardWidthWithPaddingPx
++                                    val gradientOffset = left - (scrollProvider() / 3f)
++                                    gradientOffset
++                                })
+                     )
+ 
+                     ApHealthImage(
+-                            imageRes = R.drawable.ap_health_icon_new,
+-                            contentDescription = null,
+-                            modifier = Modifier/*.sharedBounds(
++                        imageRes = R.drawable.ap_health_icon_new,
++                        contentDescription = null,
++                        modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -277,19 +281,19 @@
+                                         enter = fadeIn(nonSpatialExpressiveSpring()),
+                                         boundsTransform = detailBoundsTransform
+                                 )*/.align(Alignment.BottomCenter)
+-                                .size(120.dp)
++                            .size(120.dp)
+                     )
+                 }
+ 
+                 Spacer(modifier = Modifier.height(8.dp))
+                 Text(
+-                        text = "Name",
+-                        maxLines = 1,
+-                        overflow = TextOverflow.Ellipsis,
+-                        style = MaterialTheme.typography.titleLarge,
+-                        color = APHealthJetpackComposeTheme.colors.textSecondary,
+-                        modifier = Modifier
+-                            .padding(horizontal = 16.dp)/*.sharedBounds(
++                    text = "Name",
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis,
++                    style = MaterialTheme.typography.titleLarge,
++                    color = APHealthJetpackComposeTheme.colors.textSecondary,
++                    modifier = Modifier
++                        .padding(horizontal = 16.dp)/*.sharedBounds(
+                                     rememberSharedContentState(
+                                             key = SharedElementKey(
+                                                     id = ,
+@@ -303,7 +307,7 @@
+                                     boundsTransform = detailBoundsTransform,
+                                     resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                             )*/
+-                            .wrapContentWidth()
++                        .wrapContentWidth()
+                 )
+                 Spacer(modifier = Modifier.height(4.dp))
+             }
+@@ -315,15 +319,17 @@
+ @OptIn(ExperimentalSharedTransitionApi::class)
+ @Composable
+ fun HighlightItem2(
+-        collectionId: Long,
+-        onkClick: (Long, String) -> Unit,
+-        index: Int,
+-        gradient: List<Color>,
+-        scrollProvider: () -> Float,
+-        modifier: Modifier = Modifier
++    collectionId: Long,
++    onkClick: (Long, String) -> Unit,
++    index: Int,
++    gradient: List<Color>,
++    scrollProvider: () -> Float,
++    modifier: Modifier = Modifier
+ ) {
+-    val sharedTransitionScope = LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
+-    val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
++    val sharedTransitionScope =
++        LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
++    val animatedVisibilityScope =
++        LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
+     with(sharedTransitionScope) {
+         val roundedCornerAnimation by animatedVisibilityScope.transition.animateDp(label = "rounded corner") { enterExit: EnterExitState ->
+             when (enterExit) {
+@@ -333,10 +339,10 @@
+             }
+         }
+         ApHealthCard(
+-                elevation = 0.dp,
+-                shape = RoundedCornerShape(roundedCornerAnimation),
+-                modifier = modifier
+-                    .padding(bottom = 16.dp)/*.sharedBounds(
++            elevation = 0.dp,
++            shape = RoundedCornerShape(roundedCornerAnimation),
++            modifier = modifier
++                .padding(bottom = 16.dp)/*.sharedBounds(
+                             sharedContentState = rememberSharedContentState(
+                                     key = SharedElementKey(
+                                             id = ,
+@@ -354,36 +360,36 @@
+                             enter = fadeIn(),
+                             exit = fadeOut()
+                     )*/
+-                    .size(
+-                            width = HighlightCardWidth2,
+-                            height = 60.dp
+-                    )
+-                    .border(
+-                            1.dp,
+-                            APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
+-                            RoundedCornerShape(roundedCornerAnimation)
+-                    )
++                .size(
++                    width = HighlightCardWidth2,
++                    height = 60.dp
++                )
++                .border(
++                    1.dp,
++                    APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
++                    RoundedCornerShape(roundedCornerAnimation)
++                )
+ 
+         ) {
+             Row(
+-                    modifier = Modifier
+-                        .clickable(onClick = {
+-                            onkClick(
+-                                    1,
+-                                    collectionId.toString()
+-                            )
+-                        })
+-                        .fillMaxSize()
++                modifier = Modifier
++                    .clickable(onClick = {
++                        onkClick(
++                            1,
++                            collectionId.toString()
++                        )
++                    })
++                    .fillMaxSize()
+ 
+             ) {
+                 Box(
+-                        modifier = Modifier
+-                            .height(60.dp)
+-                            .fillMaxWidth(),
+-                        contentAlignment = Alignment.CenterStart
++                    modifier = Modifier
++                        .height(60.dp)
++                        .fillMaxWidth(),
++                    contentAlignment = Alignment.CenterStart
+                 ) {
+                     Box(
+-                            modifier = Modifier/*.sharedBounds(
++                        modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -397,24 +403,24 @@
+                                         exit = fadeOut(nonSpatialExpressiveSpring()),
+                                         resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                                 )*/.height(100.dp)
+-                                .fillMaxWidth()
+-                                .offsetGradientBackground(
+-                                        colors = gradient,
+-                                        width = { // The Cards show a gradient which spans 6 cards and
+-                                            // scrolls with parallax.
+-                                            6 * cardWidthWithPaddingPx2
+-                                        },
+-                                        offset = {
+-                                            val left = index * cardWidthWithPaddingPx2
+-                                            val gradientOffset = left - (scrollProvider() / 3f)
+-                                            gradientOffset
+-                                        })
++                            .fillMaxWidth()
++                            .offsetGradientBackground(
++                                colors = gradient,
++                                width = { // The Cards show a gradient which spans 6 cards and
++                                    // scrolls with parallax.
++                                    6 * cardWidthWithPaddingPx2
++                                },
++                                offset = {
++                                    val left = index * cardWidthWithPaddingPx2
++                                    val gradientOffset = left - (scrollProvider() / 3f)
++                                    gradientOffset
++                                })
+                     )
+                     Row(modifier = Modifier.fillMaxSize()) {
+                         ApHealthImage(
+-                                imageRes = R.drawable.ap_health_icon_new,
+-                                contentDescription = null,
+-                                modifier = Modifier/*.sharedBounds(
++                            imageRes = R.drawable.ap_health_icon_new,
++                            contentDescription = null,
++                            modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -427,19 +433,19 @@
+                                         enter = fadeIn(nonSpatialExpressiveSpring()),
+                                         boundsTransform = detailBoundsTransform
+                                 )*/.size(50.dp)
+-                                    .padding(start = 5.dp)
+-                                    .align(Alignment.CenterVertically)
++                                .padding(start = 5.dp)
++                                .align(Alignment.CenterVertically)
+                         )
+                         Spacer(modifier = Modifier.width(50.dp))
+                         Text(
+-                                text = "Name",
+-                                maxLines = 1,
+-                                overflow = TextOverflow.Ellipsis,
+-                                style = MaterialTheme.typography.titleLarge,
+-                                color = Neutral0,
+-                                modifier = Modifier
+-                                    .align(Alignment.CenterVertically)
+-                                    .padding(horizontal = 16.dp)/*.sharedBounds(
++                            text = "Name",
++                            maxLines = 1,
++                            overflow = TextOverflow.Ellipsis,
++                            style = MaterialTheme.typography.titleLarge,
++                            color = Neutral0,
++                            modifier = Modifier
++                                .align(Alignment.CenterVertically)
++                                .padding(horizontal = 16.dp)/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -453,7 +459,7 @@
+                                         boundsTransform = detailBoundsTransform,
+                                         resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                                 )*/
+-                                    .wrapContentWidth()
++                                .wrapContentWidth()
+                         )
+                         Spacer(modifier = Modifier.width(4.dp))
+                     }
+@@ -467,15 +473,17 @@
+ @OptIn(ExperimentalSharedTransitionApi::class)
+ @Composable
+ fun HighlightItem3(
+-        collectionId: Long,
+-        onClick: (Long, String) -> Unit,
+-        index: Int,
+-        gradient: List<Color>,
+-        scrollProvider: () -> Float,
+-        modifier: Modifier = Modifier
++    collectionId: Long,
++    onClick: (Long, String) -> Unit,
++    index: Int,
++    gradient: List<Color>,
++    scrollProvider: () -> Float,
++    modifier: Modifier = Modifier
+ ) {
+-    val sharedTransitionScope = LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
+-    val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
++    val sharedTransitionScope =
++        LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
++    val animatedVisibilityScope =
++        LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
+     with(sharedTransitionScope) {
+         val roundedCornerAnimation by animatedVisibilityScope.transition.animateDp(label = "rounded corner") { enterExit: EnterExitState ->
+             when (enterExit) {
+@@ -485,10 +493,10 @@
+             }
+         }
+         ApHealthCard(
+-                elevation = 0.dp,
+-                shape = RoundedCornerShape(roundedCornerAnimation),
+-                modifier = modifier
+-                    .padding(bottom = 16.dp)/*.sharedBounds(
++            elevation = 0.dp,
++            shape = RoundedCornerShape(roundedCornerAnimation),
++            modifier = modifier
++                .padding(bottom = 16.dp)/*.sharedBounds(
+                             sharedContentState = rememberSharedContentState(
+                                     key = SharedElementKey(
+                                             id = ,
+@@ -506,36 +514,36 @@
+                             enter = fadeIn(),
+                             exit = fadeOut()
+                     )*/
+-                    .size(
+-                            width = HighlightCardWidth2,
+-                            height = 60.dp
+-                    )
+-                    .border(
+-                            1.dp,
+-                            APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
+-                            RoundedCornerShape(roundedCornerAnimation)
+-                    )
++                .size(
++                    width = HighlightCardWidth2,
++                    height = 60.dp
++                )
++                .border(
++                    1.dp,
++                    APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
++                    RoundedCornerShape(roundedCornerAnimation)
++                )
+ 
+         ) {
+             Row(
+-                    modifier = Modifier
+-                        .clickable(onClick = {
+-                            onClick(
+-                                    1,
+-                                    collectionId.toString()
+-                            )
+-                        })
+-                        .fillMaxSize()
++                modifier = Modifier
++                    .clickable(onClick = {
++                        onClick(
++                            1,
++                            collectionId.toString()
++                        )
++                    })
++                    .fillMaxSize()
+ 
+             ) {
+                 Box(
+-                        modifier = Modifier
+-                            .height(60.dp)
+-                            .fillMaxWidth(),
+-                        contentAlignment = Alignment.CenterStart
++                    modifier = Modifier
++                        .height(60.dp)
++                        .fillMaxWidth(),
++                    contentAlignment = Alignment.CenterStart
+                 ) {
+                     Box(
+-                            modifier = Modifier/*.sharedBounds(
++                        modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -549,33 +557,33 @@
+                                         exit = fadeOut(nonSpatialExpressiveSpring()),
+                                         resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                                 )*/.height(100.dp)
+-                                .fillMaxWidth()
+-                                .offsetGradientBackground(
+-                                        colors = gradient,
+-                                        width = { // The Cards show a gradient which spans 6 cards and
+-                                            // scrolls with parallax.
+-                                            6 * cardWidthWithPaddingPx2
+-                                        },
+-                                        offset = {
+-                                            val left = index * cardWidthWithPaddingPx2
+-                                            val gradientOffset = left - (scrollProvider() / 3f)
+-                                            gradientOffset
+-                                        })
++                            .fillMaxWidth()
++                            .offsetGradientBackground(
++                                colors = gradient,
++                                width = { // The Cards show a gradient which spans 6 cards and
++                                    // scrolls with parallax.
++                                    6 * cardWidthWithPaddingPx2
++                                },
++                                offset = {
++                                    val left = index * cardWidthWithPaddingPx2
++                                    val gradientOffset = left - (scrollProvider() / 3f)
++                                    gradientOffset
++                                })
+                     )
+                     Row(
+-                            modifier = Modifier.fillMaxSize(),
+-                            horizontalArrangement = Arrangement.End
++                        modifier = Modifier.fillMaxSize(),
++                        horizontalArrangement = Arrangement.End
+                     ) {
+                         Spacer(modifier = Modifier.width(4.dp))
+                         Text(
+-                                text = "Name",
+-                                maxLines = 1,
+-                                overflow = TextOverflow.Ellipsis,
+-                                style = MaterialTheme.typography.titleLarge,
+-                                color = Neutral0,
+-                                modifier = Modifier
+-                                    .align(Alignment.CenterVertically)
+-                                    .padding(horizontal = 16.dp)/*.sharedBounds(
++                            text = "Name",
++                            maxLines = 1,
++                            overflow = TextOverflow.Ellipsis,
++                            style = MaterialTheme.typography.titleLarge,
++                            color = Neutral0,
++                            modifier = Modifier
++                                .align(Alignment.CenterVertically)
++                                .padding(horizontal = 16.dp)/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -589,13 +597,13 @@
+                                         boundsTransform = detailBoundsTransform,
+                                         resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                                 )*/
+-                                    .wrapContentWidth()
++                                .wrapContentWidth()
+                         )
+                         Spacer(modifier = Modifier.width(50.dp))
+                         ApHealthImage(
+-                                imageRes = R.drawable.ap_health_icon_new,
+-                                contentDescription = null,
+-                                modifier = Modifier/*.sharedBounds(
++                            imageRes = R.drawable.ap_health_icon_new,
++                            contentDescription = null,
++                            modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -608,8 +616,8 @@
+                                         enter = fadeIn(nonSpatialExpressiveSpring()),
+                                         boundsTransform = detailBoundsTransform
+                                 )*/.size(50.dp)
+-                                    .padding(end = 5.dp)
+-                                    .align(Alignment.CenterVertically)
++                                .padding(end = 5.dp)
++                                .align(Alignment.CenterVertically)
+                         )
+                     }
+                 }
+@@ -621,17 +629,19 @@
+ @OptIn(ExperimentalSharedTransitionApi::class)
+ @Composable
+ fun HighlightItem4(
+-        name: String,
+-        imageRes: Int?,
+-        collectionId: Long,
+-        onClick: (Long, String) -> Unit,
+-        index: Int,
+-        gradient: List<Color>,
+-        scrollProvider: () -> Float,
+-        modifier: Modifier = Modifier
++    name: String,
++    imageRes: Int?,
++    collectionId: Long,
++    onClick: (Long, String) -> Unit,
++    index: Int,
++    gradient: List<Color>,
++    scrollProvider: () -> Float,
++    modifier: Modifier = Modifier
+ ) {
+-    val sharedTransitionScope = LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
+-    val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
++    val sharedTransitionScope =
++        LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
++    val animatedVisibilityScope =
++        LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
+     with(sharedTransitionScope) {
+         val roundedCornerAnimation by animatedVisibilityScope.transition.animateDp(label = "rounded corner") { enterExit: EnterExitState ->
+             when (enterExit) {
+@@ -641,9 +651,9 @@
+             }
+         }
+         ApHealthCard(
+-                elevation = 0.dp,
+-                shape = RoundedCornerShape(roundedCornerAnimation),
+-                modifier = modifier/*.sharedBounds(
++            elevation = 0.dp,
++            shape = RoundedCornerShape(roundedCornerAnimation),
++            modifier = modifier/*.sharedBounds(
+                             sharedContentState = rememberSharedContentState(
+                                     key = SharedElementKey(
+                                             id = ,
+@@ -661,36 +671,36 @@
+                             enter = fadeIn(),
+                             exit = fadeOut()
+                     )*/
+-                    .size(
+-                            width = HighlightCardWidth,
+-                            height = 150.dp
+-                    )
+-                    .border(
+-                            1.dp,
+-                            APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
+-                            RoundedCornerShape(roundedCornerAnimation)
+-                    )
++                .size(
++                    width = HighlightCardWidth,
++                    height = 150.dp
++                )
++                .border(
++                    1.dp,
++                    APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
++                    RoundedCornerShape(roundedCornerAnimation)
++                )
+ 
+         ) {
+             Column(
+-                    modifier = Modifier
+-                        .clickable(onClick = {
+-                            onClick(
+-                                    1,
+-                                    collectionId.toString()
+-                            )
+-                        })
+-                        .fillMaxSize(),
+-                    horizontalAlignment = Alignment.CenterHorizontally
++                modifier = Modifier
++                    .clickable(onClick = {
++                        onClick(
++                            1,
++                            collectionId.toString()
++                        )
++                    })
++                    .fillMaxSize(),
++                horizontalAlignment = Alignment.CenterHorizontally
+ 
+             ) {
+                 Box(
+-                        modifier = Modifier
+-                            .height(100.dp)
+-                            .fillMaxWidth()
++                    modifier = Modifier
++                        .height(100.dp)
++                        .fillMaxWidth()
+                 ) {
+                     Box(
+-                            modifier = Modifier/*.sharedBounds(
++                        modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -704,24 +714,24 @@
+                                         exit = fadeOut(nonSpatialExpressiveSpring()),
+                                         resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                                 )*/.height(80.dp)
+-                                .fillMaxWidth()
+-                                .offsetGradientBackground(
+-                                        colors = gradient,
+-                                        width = { // The Cards show a gradient which spans 6 cards and
+-                                            // scrolls with parallax.
+-                                            6 * cardWidthWithPaddingPx
+-                                        },
+-                                        offset = {
+-                                            val left = index * cardWidthWithPaddingPx
+-                                            val gradientOffset = left - (scrollProvider() / 3f)
+-                                            gradientOffset
+-                                        })
++                            .fillMaxWidth()
++                            .offsetGradientBackground(
++                                colors = gradient,
++                                width = { // The Cards show a gradient which spans 6 cards and
++                                    // scrolls with parallax.
++                                    6 * cardWidthWithPaddingPx
++                                },
++                                offset = {
++                                    val left = index * cardWidthWithPaddingPx
++                                    val gradientOffset = left - (scrollProvider() / 3f)
++                                    gradientOffset
++                                })
+                     )
+ 
+                     ApHealthImage(
+-                            imageRes = imageRes?:R.drawable.ap_health_icon_new,
+-                            contentDescription = null,
+-                            modifier = Modifier/*.sharedBounds(
++                        imageRes = imageRes ?: R.drawable.ap_health_icon_new,
++                        contentDescription = null,
++                        modifier = Modifier/*.sharedBounds(
+                                         rememberSharedContentState(
+                                                 key = SharedElementKey(
+                                                         id = ,
+@@ -734,21 +744,21 @@
+                                         enter = fadeIn(nonSpatialExpressiveSpring()),
+                                         boundsTransform = detailBoundsTransform
+                                 )*/.align(Alignment.BottomCenter)
+-                                .size(60.dp),
+-                            colorFilter = ColorFilter.tint(Lavender10)
++                            .size(60.dp),
++                        colorFilter = ColorFilter.tint(Lavender10)
+                     )
+                 }
+ 
+                 Spacer(modifier = Modifier.height(8.dp))
+                 Text(
+-                        text = name,
+-                        maxLines = 1,
+-                        overflow = TextOverflow.Ellipsis,
+-                        style = MaterialTheme.typography.titleLarge,
+-                        color = APHealthJetpackComposeTheme.colors.textSecondary,
+-                        fontSize = 18.sp,
+-                        modifier = Modifier
+-                            .padding(horizontal = 16.dp)/*.sharedBounds(
++                    text = name,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis,
++                    style = MaterialTheme.typography.titleLarge,
++                    color = APHealthJetpackComposeTheme.colors.textSecondary,
++                    fontSize = 18.sp,
++                    modifier = Modifier
++                        .padding(horizontal = 16.dp)/*.sharedBounds(
+                                     rememberSharedContentState(
+                                             key = SharedElementKey(
+                                                     id = ,
+@@ -762,10 +772,164 @@
+                                     boundsTransform = detailBoundsTransform,
+                                     resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
+                             )*/
+-                            .wrapContentWidth()
++                        .wrapContentWidth()
+                 )
+                 Spacer(modifier = Modifier.height(4.dp))
+             }
+         }
+     }
++}
++
++@OptIn(ExperimentalSharedTransitionApi::class)
++@Composable
++fun HighlightItem5(
++    name: String,
++    imageRes: Int?,
++    collectionId: Long,
++    onClick: () -> Unit,
++    index: Int,
++    gradient: List<Color>,
++    scrollProvider: () -> Float,
++    height: Dp,
++    modifier: Modifier = Modifier
++) {
++    val sharedTransitionScope =
++        LocalSharedTransitionScope.current ?: throw IllegalStateException("No Scope found")
++    val animatedVisibilityScope =
++        LocalNavAnimatedVisibilityScope.current ?: throw IllegalStateException("No Scope found")
++    with(sharedTransitionScope) {
++        val roundedCornerAnimation by animatedVisibilityScope.transition.animateDp(label = "rounded corner") { enterExit: EnterExitState ->
++            when (enterExit) {
++                EnterExitState.PreEnter -> 0.dp
++                EnterExitState.Visible -> 20.dp
++                EnterExitState.PostExit -> 20.dp
++            }
++        }
++        ApHealthCard(
++            elevation = 0.dp,
++            shape = RoundedCornerShape(roundedCornerAnimation),
++            modifier = modifier/*.sharedBounds(
++                            sharedContentState = rememberSharedContentState(
++                                    key = SharedElementKey(
++                                            id = ,
++                                            origin = collectionId.toString(),
++                                            type = SharedElementType.Bounds
++                                    )
++                            ),
++                            animatedVisibilityScope = animatedVisibilityScope,
++                            boundsTransform = detailBoundsTransform,
++                            clipInOverlayDuringTransition = OverlayClip(
++                                    RoundedCornerShape(
++                                            roundedCornerAnimation
++                                    )
++                            ),
++                            enter = fadeIn(),
++                            exit = fadeOut()
++                    )*/
++                .size(
++                    width = HighlightCardWidth,
++                    height = height
++                )
++                .border(
++                    1.dp,
++                    APHealthJetpackComposeTheme.colors.uiBorder.copy(alpha = 0.12f),
++                    RoundedCornerShape(roundedCornerAnimation)
++                )
++
++        ) {
++            Column(
++                modifier = Modifier
++                    .clickable(onClick = {
++                        onClick(
++
++                        )
++                    })
++                    .fillMaxSize(),
++                horizontalAlignment = Alignment.CenterHorizontally
++
++            ) {
++                Box(
++                    modifier = Modifier
++                        .height(100.dp)
++                        .fillMaxWidth()
++                ) {
++                    Box(
++                        modifier = Modifier/*.sharedBounds(
++                                        rememberSharedContentState(
++                                                key = SharedElementKey(
++                                                        id = ,
++                                                        origin = collectionId.toString(),
++                                                        type = SharedElementType.Background
++                                                )
++                                        ),
++                                        animatedVisibilityScope = animatedVisibilityScope,
++                                        boundsTransform = detailBoundsTransform,
++                                        enter = fadeIn(nonSpatialExpressiveSpring()),
++                                        exit = fadeOut(nonSpatialExpressiveSpring()),
++                                        resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
++                                )*/.height(80.dp)
++                            .fillMaxWidth()
++                            .offsetGradientBackground(
++                                colors = gradient,
++                                width = { // The Cards show a gradient which spans 6 cards and
++                                    // scrolls with parallax.
++                                    6 * cardWidthWithPaddingPx
++                                },
++                                offset = {
++                                    val left = index * cardWidthWithPaddingPx
++                                    val gradientOffset = left - (scrollProvider() / 3f)
++                                    gradientOffset
++                                })
++                    )
++
++                    ApHealthImage(
++                        imageRes = imageRes ?: R.drawable.ap_health_icon_new,
++                        contentDescription = null,
++                        modifier = Modifier/*.sharedBounds(
++                                        rememberSharedContentState(
++                                                key = SharedElementKey(
++                                                        id = ,
++                                                        origin = collectionId.toString(),
++                                                        type = SharedElementType.Image
++                                                )
++                                        ),
++                                        animatedVisibilityScope = animatedVisibilityScope,
++                                        exit = fadeOut(nonSpatialExpressiveSpring()),
++                                        enter = fadeIn(nonSpatialExpressiveSpring()),
++                                        boundsTransform = detailBoundsTransform
++                                )*/.align(Alignment.BottomCenter)
++                            .size(65.dp),
++                        colorFilter = ColorFilter.tint(Lavender10)
++                    )
++                }
++
++                Text(
++                    text = name,
++                    maxLines = 3,
++                    style = MaterialTheme.typography.titleLarge,
++                    color = APHealthJetpackComposeTheme.colors.textSecondary,
++                    fontSize = 14.sp,
++                    fontWeight = FontWeight.W500,
++                    modifier = Modifier
++                        .padding(horizontal = 5.dp)/*.sharedBounds(
++                                    rememberSharedContentState(
++                                            key = SharedElementKey(
++                                                    id = ,
++                                                    origin = collectionId.toString(),
++                                                    type = SharedElementType.Title
++                                            )
++                                    ),
++                                    animatedVisibilityScope = animatedVisibilityScope,
++                                    enter = fadeIn(nonSpatialExpressiveSpring()),
++                                    exit = fadeOut(nonSpatialExpressiveSpring()),
++                                    boundsTransform = detailBoundsTransform,
++                                    resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
++                            )*/
++                        .wrapContentWidth()
++                        .padding(vertical = 5.dp)
++                )
++                Spacer(modifier = Modifier.height(4.dp))
++            }
++        }
++    }
+ }
+\ No newline at end of file
+Index: gradle/libs.versions.toml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+--- a/gradle/libs.versions.toml	(revision 66d09d708aa471e03528fe3c53711b1690336124)
++++ b/gradle/libs.versions.toml	(date 1750140399535)
+@@ -1,5 +1,5 @@
+ [versions]
+-agp = "8.9.2"
++agp = "8.8.1"
+ kotlin = "2.0.21"
+ coreKtx = "1.16.0"
+ junit = "4.13.2"
+Index: app/src/main/java/com/entrolabs/aphealthjetpackcompose/anm/main/Home.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/anm/main/Home.kt b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/anm/main/Home.kt
+--- a/app/src/main/java/com/entrolabs/aphealthjetpackcompose/anm/main/Home.kt	(revision 66d09d708aa471e03528fe3c53711b1690336124)
++++ b/app/src/main/java/com/entrolabs/aphealthjetpackcompose/anm/main/Home.kt	(date 1750145180899)
+@@ -18,6 +18,7 @@
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
+ import com.entrolabs.aphealthjetpackcompose.backgrounds.solarFlareShaderBackground
+ import com.entrolabs.aphealthjetpackcompose.ui.theme.Neutral0
+@@ -46,6 +47,7 @@
+ 
+ 
+ @OptIn(ExperimentalSharedTransitionApi::class)
++
+ @Composable
+ fun AnmDashboard(
+         modifier: Modifier,

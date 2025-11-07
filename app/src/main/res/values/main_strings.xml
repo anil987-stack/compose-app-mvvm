@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ncd_cd">NCD-CD</string>
+    <string name="abha_generation">Abha Generation</string>
+    <string name="notices">Notices</string>
+    <string name="nlep_ap">NLEP AP</string>
+    <string name="rch">RCH</string>
+    <string name="sanitation">Sanitation</string>
+    <string name="hba_1c_sample_collection">HBA 1C Sample Collection</string>
+    <string name="dr_ntr_vaidya_seva">Dr NTR Vaidya Seva</string>
+    <string name="child_health_screening">Child Health Screening(FY 2024-25)</string>
+    <string name="vhc_profile">VHC Profile</string>
+    <string name="awc_screening">AWC Screening</string>
+    <string name="school_screening">School Screening</string>
+</resources>

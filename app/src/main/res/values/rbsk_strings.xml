@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="Total">Total children </string>
+    <string name="Screened">Screened</string>
+    <string name="Pending">Pending</string>
+    <string name="Total_Awc">Total Awc</string>
+</resources>

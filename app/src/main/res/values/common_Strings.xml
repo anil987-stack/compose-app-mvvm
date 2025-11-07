@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">AP Health</string>
+
+    <string name="medical">Health, medical and family welfare department</string>
+    <string name="gov">Government of AndhraPradesh</string>
+    <string name="home">Home</string>
+    <string name="profile">Profile</string>
+    <string name="network_disconnected">Network Disconnected</string>
+    <string name="please_check_the_network_and_retry">"Please check the network and Retry. "</string>
+
+    <string name="retry">Retry</string>
+    <string name="later">Later</string>
+    <string name="success">Success</string>
+    <string name="error">Error</string>
+    <string name="sign">Sign</string>
+    <string name="failed">Failed</string>
+    <string name="alert">Alert</string>
+    <string name="done">Done</string>
+    <string name="cancel">Cancel</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="ok">OK</string>
+    <string name="submit">Submit</string>
+    <string name="search">"Search"</string>
+
+
+    <string name="do_you_want_to_retry">Do you want to retry?</string>
+    <string name="are_you_sure">Are you Sure?</string>
+    <string name="do_you_want_to_logout">Do you want to logout?</string>
+
+    <string name="updated_successfully">Updated Successfully</string>
+    <string name="update">Update</string>
+    <string name="denied_successfully">Denied Successfully.</string>
+    <string name="update_failed">Update failed.</string>
+    <string name="approved_successfully">Approved Successfully.</string>
+    <string name="sent_successfully">Sent Successfully.</string>
+    <string name="deleted_successfully">Deleted Successfully.</string>
+    <string name="saved_successfully">Saved Successfully.</string>
+    <string name="delete_failed">Delete Failed</string>
+    <string name="save_failed">Save Failed</string>
+    <string name="added_successfully">Added Successfully</string>
+    <string name="add_failed">Add Failed</string>
+    <string name="removed_successfully">Removed Successfully</string>
+    <string name="information_saved_successfully">Information Saved Successfully</string>
+
+    <string name="poor_internet_connection">Poor Internet Connection!</string>
+    <string name="required_all_mandatory_fields">Required All Mandatory Fields</string>
+    <string name="please_enter_reason">Please Enter Reason</string>
+    <string name="please_enter_a_valid_message">Please enter a valid message"</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="something_went_wrong_please_try_again">Something went wrong, Please try again</string>
+    <string name="please_select_facility">Please Select Facility</string>
+    <string name="warning">Warning!</string>
+    <string name="please_select_gender">Please Select Gender</string>
+    <string name="please_enter_valid_email">Please Enter Valid Email</string>
+    <string name="unable_to_connect">Unable to connect</string>
+    <string name="required">Required</string>
+    <string name="enter_valid_email">Please enter Valid Email</string>
+    <string name="please_enter_fields">Please enter fields</string>
+    <string name="please_enter_days">Please enter days</string>
+    <string name="no_data_found">No data found</string>
+    <string name="unable_toretrive_data">Unable to retrieve data..</string>
+    <string name="please_enter_any_one_of_field">Please Enter any one of Field.</string>
+
+    <string name="for_security_reasons_token_has_expired_please_login_again">For Security Reasons Token Has Expired, Please Login Again.</string>
+    <string name="can_t_read_files_without_permission">Can\'t read files without permission.</string>
+    <string name="please_allow_permission_in_settings">Please allow permission in settings</string>
+    <string name="refresh">Refresh</string>
+
+
+    <string name="back_click_icon">Back Click Icon</string>
+    <string name="family_icon">Family Icon</string>
+    <string name="e_asha">e-Asha</string>
+    <string name="anm">ANM</string>
+    <string name="cho">CHO</string>
+    <string name="mo">MO</string>
+    <string name="fdp">FDP</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="district_name">జిల్లా</string>
+    <string name="phc_name">ప్రాథమిక ఆరోగ్య కేంద్రం</string>
+    <string name="sec_code">సచివాలయము కోడ్</string>
+    <string name="sec_name">సచివాలయము పేరు</string>
+    <string name="household_total">మొత్తం గృహముల సంక్యా:</string>
+    <string name="completed">పూర్తైనవి</string>
+    <string name="pending">పూర్తికానివి</string>
+    <string name="major_people">18 + వయస్సు వర్గం:  </string>
+    <string name="add_member">"సభ్యుడిని జోడించండి"</string>
+    <string name="search_with_citizen_id">"Search with Citizen ID"</string>
+    <string name="citizen_id_uid">Citizen ID/UID</string>
+    <string name="survey_completed_details">సర్వే పూర్తియైన వారి వివరాలు</string>
+    <string name="ncd_cd_survey">NCD-CD Survey</string>
+    <string name="death_count">చనిపోయిన వారి సంఖ్యా</string>
+    <string name="permanent_migrate_people">పెర్మనెంట్ గా మైగ్రేట్ అయ్యిన వారి సంఖ్యా</string>
+    <string name="temporary_migrate_people">టెంపరరీ గా మైగ్రేట్ అయ్యిన వారి సంఖ్యా</string>
+    <string name="c_back_survey_completed_count">సి-బ్యాక్ సర్వే కంప్లీట్ అయిన వారి సంఖ్యా</string>
+    <string name="c_back_history">సి - బ్యాక్ చరిత్ర</string>
+    <string name="health_habits">ఆహారపు అలవాట్లు</string>
+    <string name="blood_pressure">రక్త పోటు</string>
+    <string name="sugar">మధుమేహం</string>
+    <string name="oral_cancer">నోటి కాన్సర్</string>
+    <string name="brest_cancer">ొమ్ము క్యాన్సర్</string>
+    <string name="CervicalCancer">గర్భాశయ కాన్సర్</string>
+    <string name="abha_number_creation">అభా నెంబర్ సృష్టి</string>
+    <string name="awc_screening_form">AWC Screening Form</string>
+</resources>

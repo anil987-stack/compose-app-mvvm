@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="demographic">Demographic</string>
+    <string name="survey">Survey</string>
+    <string name="suspects">Suspects</string>
+    <string name="confirmed">Confirmed</string>
+    <string name="followup">Followup</string>
+    <string name="pou">POU</string>
+</resources>
